@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ThemeIdentifier</key>
+	<string>com.github.simonwong.yueqing-sepia</string>
+	<key>Name</key>
+	<string>月青 · 米 Yueqing Sepia</string>
+	<key>CreatorName</key>
+	<string>Simon</string>
+	<key>CreatorHomePage</key>
+	<string>https://github.com/simonwong/netnewswire-theme-yueqing</string>
+	<key>Version</key>
+	<integer>1</integer>
+</dict>
+</plist>

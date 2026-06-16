@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+	<title>NetNewsWire</title>
+
+	<!-- ========================================================================
+	     月青 Yueqing — template.html
+
+	     NetNewsWire replaces the [[double-bracket]] tokens below with the real
+	     article data at render time. This template mirrors NetNewsWire's
+	     built-in default structure; all the visual styling lives in
+	     stylesheet.css.
+
+	     Tokens used here:
+	       [[baseURL]]         Base URL for resolving relative links/images
+	       [[feed_link]]       The feed's home-page URL
+	       [[feed_title]]      The feed's name
+	       [[avatars]]         Author / feed avatar <img> markup
+	       [[title]]           The article title (HTML)
+	       [[preferred_link]]  Canonical URL of the article
+	       [[byline]]          The author byline
+	       [[datePublished]]   Human-readable published date
+	       [[body]]            The article's HTML body  ← the important one
+
+	     NOTE: token names are stable across recent NetNewsWire releases, but if
+	     you ever see a literal "[[token]]" in the rendered article, your build
+	     uses a different name for that field. The simplest fix: delete this
+	     template.html — NetNewsWire then falls back to its built-in template,
+	     and stylesheet.css still styles everything exactly the same.
+	     ===================================================================== -->
+
+	<base href="[[baseURL]]">
+	<style></style>
+</head>
+<body>
+	<article>
+		<header class="header">
+			<div class="feedlink"><a href="[[feed_link]]">[[feed_title]]</a></div>
+			<div class="articleTitle"><a href="[[preferred_link]]"><h1>[[title]]</h1></a></div>
+			<div class="articleDateline">
+				<span class="avatar">[[avatars]]</span>
+				<span class="byline">[[byline]]</span>
+				<span class="dateline">[[datePublished]]</span>
+			</div>
+		</header>
+
+		<div class="articleBody" id="articleBody">
+			[[body]]
+		</div>
+	</article>
+</body>
+</html>

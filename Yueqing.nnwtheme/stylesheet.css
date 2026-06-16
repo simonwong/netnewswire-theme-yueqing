@@ -1,0 +1,284 @@
+/* ============================================================================
+   月青 Yueqing — a calm reading theme for NetNewsWire
+   ----------------------------------------------------------------------------
+   This file is concatenated AFTER NetNewsWire's built-in core.css + base
+   stylesheet, so everything here OVERRIDES the defaults.
+
+   Two layers of control:
+     1. NetNewsWire's documented CSS custom properties (links, titles, dates,
+        code background, blockquote border) — set for light + dark.
+     2. Plain semantic-element styling (typography, spacing, tables, figures,
+        code blocks, etc.) — works on top of whatever template is active.
+
+   Colours follow the Yueqing system: non-pure warm white / warm black,
+   teal accent. Dark mode is driven by the system appearance.
+   ============================================================================ */
+
+/* ---- 1. Palette ---------------------------------------------------------- */
+:root {
+	color-scheme: light dark;
+
+	/* Yueqing warm-paper light palette */
+	--yq-bg:            #fbfaf6;
+	--yq-surface:       #fffdf8;
+	--yq-text:          #2c2620;
+	--yq-heading:       #211d18;
+	--yq-muted:         #8f867c;
+	--yq-rule:          #e9e3d7;
+	--yq-accent:        #2f6f80;   /* 黛青 teal */
+	--yq-code-bg:       #f2ecdf;
+	--yq-code-text:     #4a4136;
+	--yq-callout-bg:    rgba(47, 111, 128, 0.06);
+
+	/* NetNewsWire's own variables (override its defaults) */
+	--accent-color:            var(--yq-accent);
+	--article-title-color:     var(--yq-heading);
+	--article-date-color:      var(--yq-muted);
+	--code-background-color:   var(--yq-code-bg);
+	--block-quote-border-color: var(--yq-accent);
+
+	/* Reading rhythm */
+	--yq-body-size: 15px;
+	--yq-leading:   1.78;
+	--yq-measure:   40em;   /* ~40 CJK characters per line */
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--yq-bg:         #1b1815;   /* warm black, not pure */
+		--yq-surface:    #221f1a;
+		--yq-text:       #cec5b7;
+		--yq-heading:    #ece3d5;
+		--yq-muted:      #8a8073;
+		--yq-rule:       #332f29;
+		--yq-accent:     #74b3c4;   /* teal, brightened for contrast */
+		--yq-code-bg:    #23201b;
+		--yq-code-text:  #cec5b7;
+		--yq-callout-bg: rgba(116, 179, 196, 0.08);
+
+		--accent-color:             var(--yq-accent);
+		--article-title-color:      var(--yq-heading);
+		--article-date-color:       var(--yq-muted);
+		--code-background-color:    var(--yq-code-bg);
+		--block-quote-border-color: var(--yq-accent);
+	}
+}
+
+/* ---- 2. Page & reading column ------------------------------------------- */
+html {
+	background: var(--yq-bg);
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background: var(--yq-bg);
+	color: var(--yq-text);
+	font-family: -apple-system, "PingFang SC", "Hiragino Sans GB",
+	             "Microsoft YaHei", system-ui, sans-serif;
+	font-size: var(--yq-body-size);
+	line-height: var(--yq-leading);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	font-kerning: normal;
+	max-width: var(--yq-measure);
+	margin: 0 auto;
+	padding: 26px 24px 96px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+}
+
+/* NetNewsWire's macOS text-size preference classes — keep them in proportion */
+.smallText  { font-size: 13px; }
+.mediumText { font-size: var(--yq-body-size); }
+.largeText  { font-size: 17px; }
+.xlargeText { font-size: 19px; }
+.xxlargeText{ font-size: 22px; }
+
+/* ---- 3. Header: feed name, title, byline, date -------------------------- */
+.feedlink, .feedTitle, .feed {
+	font-size: 12.5px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--yq-accent);
+}
+.feedlink a, .feedTitle a { color: var(--yq-accent); text-decoration: none; }
+
+h1, .articleTitle, .title {
+	color: var(--yq-heading);
+	font-weight: 500;            /* Medium — lighter than the default Semibold */
+	font-size: 1.72em;
+	line-height: 1.26;
+	letter-spacing: -0.015em;
+	margin: 0.5em 0 0.45em;
+	text-wrap: balance;
+}
+.articleTitle a, h1 a { color: inherit; text-decoration: none; }
+
+.header, .articleHeader { border: none; }
+
+.byline, .author, .avatar + * {
+	color: var(--yq-text);
+	font-weight: 600;
+}
+
+.articleDateline, .dateline, .date, time {
+	color: var(--yq-muted);
+	font-size: 0.74em;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+/* favicon / avatar */
+.avatar img, .feedIcon img, img.avatar {
+	border-radius: 6px;
+}
+
+/* A quiet rule under the header area */
+.articleBody { border-top: 1px solid var(--yq-rule); padding-top: 1.6em; margin-top: 1.4em; }
+
+/* ---- 4. Body typography -------------------------------------------------- */
+p { margin: 0 0 1.3em; }
+
+/* Drop-cap-free lead paragraph: first paragraph slightly larger */
+.articleBody > p:first-of-type { font-size: 1.06em; }
+
+a {
+	color: var(--yq-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	text-decoration-color: color-mix(in srgb, var(--yq-accent) 45%, transparent);
+	transition: text-decoration-color 0.12s, background-color 0.12s;
+	border-radius: 3px;
+}
+a:hover {
+	text-decoration-thickness: 2px;
+	text-decoration-color: var(--yq-accent);
+	background-color: var(--yq-callout-bg);
+}
+
+strong, b { font-weight: 600; color: var(--yq-heading); }
+em, i { font-style: italic; }
+mark { background: color-mix(in srgb, var(--yq-accent) 22%, transparent); color: inherit; padding: 0 2px; border-radius: 3px; }
+del { color: var(--yq-muted); }
+ins { text-decoration: none; border-bottom: 2px solid var(--yq-accent); }
+sub, sup { line-height: 0; }
+
+/* ---- 5. Headings within the article ------------------------------------- */
+h2, h3, h4, h5, h6 { color: var(--yq-heading); line-height: 1.4; }
+h2 { font-weight: 600; font-size: 1.28em; letter-spacing: -0.01em; margin: 1.9em 0 0.6em; }
+h3 { font-weight: 600; font-size: 1.08em; margin: 1.6em 0 0.5em; }
+h4 { font-weight: 600; font-size: 1em; margin: 1.4em 0 0.45em; }
+
+/* ---- 6. Lists (incl. nested) -------------------------------------------- */
+ul, ol { margin: 0 0 1.3em; padding-left: 1.4em; }
+li { margin: 0 0 0.5em; }
+li > ul, li > ol { margin: 0.5em 0 0.2em; }
+ul ul { list-style: circle; }
+dl { margin: 0 0 1.3em; }
+dt { font-weight: 600; color: var(--yq-heading); margin-top: 0.8em; }
+dd { margin: 0.2em 0 0 1.2em; color: var(--yq-text); }
+
+/* ---- 7. Blockquote ------------------------------------------------------- */
+blockquote {
+	margin: 1.7em 0;
+	padding: 0.1em 0 0.1em 1.4em;
+	border-left: 3px solid var(--block-quote-border-color);
+	color: var(--yq-muted);
+	font-style: normal;
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote cite { display: block; font-size: 0.8em; color: var(--yq-muted); margin-top: 0.7em; font-style: normal; }
+
+/* ---- 8. Code ------------------------------------------------------------- */
+code, kbd, samp, tt {
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	background: var(--yq-code-bg);
+	color: var(--yq-code-text);
+	padding: 1px 6px;
+	border-radius: 5px;
+}
+pre {
+	background: var(--yq-code-bg);
+	color: var(--yq-code-text);
+	border: 1px solid var(--yq-rule);
+	border-radius: 10px;
+	padding: 16px 18px;
+	margin: 1.6em 0;
+	overflow-x: auto;
+	line-height: 1.66;
+	-webkit-hyphens: none;
+	hyphens: none;
+}
+pre code {
+	background: none;
+	padding: 0;
+	border-radius: 0;
+	font-size: 0.82em;
+	white-space: pre;
+}
+
+/* ---- 9. Tables ----------------------------------------------------------- */
+table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 1.6em 0;
+	font-size: 0.92em;
+	border: 1px solid var(--yq-rule);
+	border-radius: 10px;
+	overflow: hidden;
+}
+th, td {
+	padding: 11px 15px;
+	border-bottom: 1px solid var(--yq-rule);
+	text-align: left;
+	vertical-align: top;
+	line-height: 1.5;
+}
+th { font-weight: 600; color: var(--yq-heading); background: var(--yq-surface); }
+tr:last-child td { border-bottom: none; }
+td { color: var(--yq-text); }
+
+/* ---- 10. Figures, images & embeds --------------------------------------- */
+img { max-width: 100%; height: auto; border-radius: 8px; }
+figure { margin: 2em 0; }
+figure img { display: block; margin: 0 auto; }
+figcaption {
+	font-size: 0.78em;
+	color: var(--yq-muted);
+	text-align: center;
+	margin-top: 0.7em;
+	line-height: 1.5;
+}
+/* Responsive video / embeds */
+iframe, video, embed, object {
+	max-width: 100%;
+	border: none;
+	border-radius: 8px;
+	margin: 1.6em 0;
+}
+iframe { aspect-ratio: 16 / 9; height: auto; width: 100%; }
+
+/* ---- 11. Rules & misc ---------------------------------------------------- */
+hr {
+	border: none;
+	height: 1px;
+	background: var(--yq-rule);
+	margin: 2.4em 0;
+}
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+/* Long unbroken URLs / strings shouldn't blow out the column */
+a, code, pre, td, li, p { overflow-wrap: anywhere; }
+pre, code { overflow-wrap: normal; }
+
+/* Selection colour */
+::selection { background: color-mix(in srgb, var(--yq-accent) 26%, transparent); }
+
+/* Footnote / superscript reference links */
+sup a, .footnote-ref { text-decoration: none; padding: 0 1px; border-radius: 3px; }
+sup a:hover { background: var(--yq-callout-bg); }
