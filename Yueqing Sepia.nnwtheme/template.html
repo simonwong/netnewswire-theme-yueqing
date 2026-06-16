@@ -6,47 +6,52 @@
 	<title>NetNewsWire</title>
 
 	<!-- ========================================================================
-	     月青 Yueqing — template.html
+	     月青 · 米 Yueqing Sepia — template.html
 
-	     NetNewsWire replaces the [[double-bracket]] tokens below with the real
-	     article data at render time. This template mirrors NetNewsWire's
-	     built-in default structure; all the visual styling lives in
-	     stylesheet.css.
+	     NetNewsWire 渲染时会用文章数据替换 body 里的 token(写法:token 名外包一对
+	     双方括号)。token 名称与大小写以 NetNewsWire 源码为准。本注释里的 token 名
+	     一律不加方括号,以免连注释一起被替换。
 
-	     Tokens used here:
-	       [[baseURL]]         Base URL for resolving relative links/images
-	       [[feed_link]]       The feed's home-page URL
-	       [[feed_title]]      The feed's name
-	       [[avatars]]         Author / feed avatar <img> markup
-	       [[title]]           The article title (HTML)
-	       [[preferred_link]]  Canonical URL of the article
-	       [[byline]]          The author byline
-	       [[datePublished]]   Human-readable published date
-	       [[body]]            The article's HTML body  ← the important one
+	     本模板用到的:
+	       title                文章标题(HTML)
+	       preferred_link       文章规范链接
+	       feed_link            订阅源主页 URL
+	       feed_link_title      订阅源名称
+	       byline               作者署名(HTML;无作者时为空)
+	       avatar_src           订阅源图标 URL(空时由 CSS 隐藏,避免裂图)
+	       date_long            发布日期(长格式)
+	       external_link_label / external_link / external_link_stripped
+	                            链接型条目(linkblog)的外链;非 linkblog 时全为空,
+	                            CSS 会把整块隐藏
+	       text_size_class      用户在偏好里选的字号档位(smallText / mediumText / …)
+	       body                 文章正文 HTML
 
-	     NOTE: token names are stable across recent NetNewsWire releases, but if
-	     you ever see a literal "[[token]]" in the rendered article, your build
-	     uses a different name for that field. The simplest fix: delete this
-	     template.html — NetNewsWire then falls back to its built-in template,
-	     and stylesheet.css still styles everything exactly the same.
+	     其它可用但本模板未采用的:
+	       dateline_style       "articleDateline" / "articleDatelineTitle"
+	       date_medium、date_short、datetime_long/medium/short、time_long/medium/short
+
+	     注意:base URL 由 NetNewsWire 在加载页面时设定,没有 baseURL 这个变量,
+	     不要在此写 <base>(会变成字面文本,破坏文章里的相对链接和图片)。
+	     所有视觉都在 stylesheet.css 里;此模板只负责结构。
 	     ===================================================================== -->
 
-	<base href="[[baseURL]]">
 	<style></style>
 </head>
 <body>
 	<article>
 		<header class="header">
-			<div class="feedlink"><a href="[[feed_link]]">[[feed_title]]</a></div>
+			<div class="feedlink"><a href="[[feed_link]]">[[feed_link_title]]</a></div>
 			<div class="articleTitle"><a href="[[preferred_link]]"><h1>[[title]]</h1></a></div>
 			<div class="articleDateline">
-				<span class="avatar">[[avatars]]</span>
+				<span class="avatar"><img src="[[avatar_src]]" alt="" /></span>
 				<span class="byline">[[byline]]</span>
-				<span class="dateline">[[datePublished]]</span>
+				<span class="dateline">[[date_long]]</span>
 			</div>
 		</header>
 
-		<div class="articleBody" id="articleBody">
+		<div class="externalLink">[[external_link_label]] <a href="[[external_link]]">[[external_link_stripped]]</a></div>
+
+		<div class="articleBody [[text_size_class]]" id="articleBody">
 			[[body]]
 		</div>
 	</article>

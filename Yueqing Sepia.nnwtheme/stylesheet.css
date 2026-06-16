@@ -28,7 +28,7 @@
 	--block-quote-border-color: var(--yq-accent);
 
 	--yq-body-size: 15px;
-	--yq-leading:   1.78;
+	--yq-leading:   1.8;
 	--yq-measure:   40em;
 }
 
@@ -88,7 +88,12 @@ h1, .articleTitle, .title {
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 }
-.avatar img, .feedIcon img, img.avatar { border-radius: 6px; }
+.avatar img, .feedIcon img, img.avatar { height: 1.3em; width: auto; border-radius: 6px; vertical-align: -0.3em; margin-right: 0.3em; }
+.avatar img[src=""], .avatar img:not([src]) { display: none; }
+/* External link —— linkblog 条目的外链;无外链时整块隐藏 */
+.externalLink { font-size: 0.82em; color: var(--yq-muted); margin: 0 0 1.4em; }
+.externalLink a { color: var(--yq-accent); }
+.externalLink:has(a[href=""]) { display: none; }
 .articleBody { border-top: 1px solid var(--yq-rule); padding-top: 1.6em; margin-top: 1.4em; }
 
 /* ---- 4. Body typography -------------------------------------------------- */
