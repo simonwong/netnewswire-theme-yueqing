@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="{{ pageStyle }}">
+
+  <div style="{{ switchWrapStyle }}">
+    <button style="{{ segLight }}" onClick="{{ onLight }}">亮</button>
+    <button style="{{ segSepia }}" onClick="{{ onSepia }}">米</button>
+    <button style="{{ segDark }}" onClick="{{ onDark }}">暗</button>
+  </div>
+
+  <article style="{{ wrapStyle }}">
+
+    <div style="{{ feedStyle }}">月青周刊 · YUEQING WEEKLY</div>
+    <h1 style="{{ titleStyle }}">把信息流变成书房:一套可持续的 RSS 阅读工作流</h1>
+    <p style="{{ deckStyle }}">订阅不是收集癖,而是一种对注意力的长期投资。这篇文章拆解我用了三年的阅读工作流——从筛选订阅源,到分层归档,再到定期断舍离。</p>
+    <div style="{{ metaRowStyle }}">
+      <span style="{{ metaStrongStyle }}">林深 · Lin Shen</span>
+      <span style="{{ dotSepStyle }}"></span>
+      <span>2026 年 6 月 14 日</span>
+      <span style="{{ dotSepStyle }}"></span>
+      <span>约 8 分钟</span>
+    </div>
+    <div style="{{ ruleStyle }}"></div>
+
+    <p style="{{ leadStyle }}">我们从未像今天这样,被这么多「新鲜」包围。每一次下拉刷新,都像在拆一份永远拆不完的礼物——可拆到最后,手里常常什么也没留下。问题往往不在信息太多,而在我们从未替自己设计过一套<strong style="{{ strongStyle }}">读它、用它、放下它</strong>的流程。</p>
+
+    <h2 style="{{ h2Style }}">一、先做减法:订阅源的筛选</h2>
+    <p style="{{ pStyle }}">新手最容易犯的错,是把 RSS 当成「集邮」——看到喜欢的站点就订阅,几个月后未读数突破四位数,从此再也不敢打开。我的第一条原则恰恰相反:<em style="{{ emStyle }}">订阅是稀缺的</em>。一个来源要进入我的列表,得先过三关:</p>
+    <ol style="{{ olStyle }}">
+      <li style="{{ liStyle }}"><strong style="{{ strongStyle }}">信噪比</strong>:它每月产出的内容里,我真正想读完的能否过半?</li>
+      <li style="{{ liStyle }}"><strong style="{{ strongStyle }}">不可替代</strong>:这些内容能不能在别处更高效地得到?</li>
+      <li style="{{ liStyle }}"><strong style="{{ strongStyle }}">长期主义</strong>:三个月后,我还会想看它吗?<sup style="{{ supStyle }}"><a style="{{ footrefStyle }}" style-hover="{{ footrefHoverStyle }}" href="#fn1">1</a></sup></li>
+    </ol>
+    <p style="{{ pStyle }}">三关都过,才值得占用我每天有限的注意力预算。其余的,用<a style="{{ aStyle }}" style-hover="{{ aHoverStyle }}" href="#">单篇收藏</a>就够了——别为了一篇好文,请回一整个聒噪的来源。</p>
+
+    <div style="{{ calloutStyle }}">
+      <div style="{{ calloutLabelStyle }}">经验法则</div>
+      <div style="{{ calloutBodyStyle }}">订阅一个来源前,先问自己:三个月后我还会想看它吗?如果答案模糊,就先收藏单篇,别订阅整源。</div>
+    </div>
+
+    <h2 style="{{ h2Style }}">二、给信息分层</h2>
+    <p style="{{ pStyle }}">把所有订阅平铺在一个收件箱里,是焦虑的根源。我按「需要多快处理」把它们分成三层,各自有不同的对待方式。</p>
+
+    <h3 style="{{ h3Style }}">2.1 三个层级</h3>
+    <div style="{{ tableWrapStyle }}">
+      <table style="{{ tableStyle }}">
+        <thead>
+          <tr>
+            <th style="{{ thStyle }}">层级</th>
+            <th style="{{ thStyle }}">更新节奏</th>
+            <th style="{{ thStyle }}">处理方式</th>
+            <th style="{{ thStyle }}">示例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="{{ trStyle }}" style-hover="{{ trHoverStyle }}">
+            <td style="{{ tdStrongStyle }}">急件</td>
+            <td style="{{ tdStyle }}">实时</td>
+            <td style="{{ tdStyle }}">尽量不订阅,改用通知</td>
+            <td style="{{ tdMutedStyle }}">突发新闻、状态页</td>
+          </tr>
+          <tr style="{{ trStyle }}" style-hover="{{ trHoverStyle }}">
+            <td style="{{ tdStrongStyle }}">日常</td>
+            <td style="{{ tdStyle }}">每日</td>
+            <td style="{{ tdStyle }}">固定时段集中扫读</td>
+            <td style="{{ tdMutedStyle }}">博客、专栏、播客笔记</td>
+          </tr>
+          <tr style="{{ trStyle }}" style-hover="{{ trHoverStyle }}">
+            <td style="{{ tdStrongStyle }}">档案</td>
+            <td style="{{ tdStyle }}">不定期</td>
+            <td style="{{ tdStyle }}">标星归档,周末慢读</td>
+            <td style="{{ tdMutedStyle }}">长文、研究、周刊</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="{{ pStyle }}">分层之后,「未读」不再是一种债务,而是一份按优先级排好的菜单。真正的好处是:你终于敢把「档案」层晾上几天,而不心慌。</p>
+
+    <h2 style="{{ h2Style }}">三、自动化:让机器替你跑腿</h2>
+    <p style="{{ pStyle }}">机械的事交给脚本。我用一条定时任务,每天早上把过去 24 小时的未读条目导成一份纯文本摘要,通勤路上读:</p>
+    <div style="{{ codeBlockStyle }}">
+      <div style="{{ codeBarStyle }}"><span style="{{ codeDotStyle }}"></span><span style="{{ codeLabelStyle }}">shell · crontab</span></div>
+      <pre style="{{ preStyle }}"><code><span style="{{ tokComment }}"># 每天早八点拉取所有订阅,生成今日摘要</span>
+<span style="{{ tokNumber }}">0 8 * * *</span>  <span style="{{ tokFunc }}">netnewswire-cli</span> <span style="{{ tokKeyword }}">refresh</span> <span style="{{ tokPunct }}">&amp;&amp;</span> <span style="{{ tokPunct }}">\</span>
+           <span style="{{ tokFunc }}">nnw</span> <span style="{{ tokKeyword }}">export</span> <span style="{{ tokParam }}">--unread --since=24h</span> <span style="{{ tokPunct }}">&gt;</span> <span style="{{ tokString }}">~/today.md</span></code></pre>
+    </div>
+
+    <h3 style="{{ h3Style }}">3.1 用一点代码做过滤</h3>
+    <p style="{{ pStyle }}">如果你愿意写几行代码,还能让阅读器只「浮现」真正值得坐下来读的长文。下面这个 <code style="{{ codeInlineStyle }}">shouldSurface</code> 只放行带特定标签、且字数超过 600 的未读条目:</p>
+    <div style="{{ codeBlockStyle }}">
+      <div style="{{ codeBarStyle }}"><span style="{{ codeDotStyle }}"></span><span style="{{ codeLabelStyle }}">javascript</span></div>
+      <pre style="{{ preStyle }}"><code><span style="{{ tokKeyword }}">const</span> KEEP = [<span style="{{ tokString }}">"设计"</span>, <span style="{{ tokString }}">"工程"</span>, <span style="{{ tokString }}">"longform"</span>];
+
+<span style="{{ tokKeyword }}">function</span> <span style="{{ tokFunc }}">shouldSurface</span>(item) {
+  <span style="{{ tokKeyword }}">const</span> hit = KEEP.<span style="{{ tokFunc }}">some</span>(tag <span style="{{ tokPunct }}">=&gt;</span> item.tags.<span style="{{ tokFunc }}">includes</span>(tag));
+  <span style="{{ tokKeyword }}">return</span> hit <span style="{{ tokPunct }}">&amp;&amp;</span> <span style="{{ tokPunct }}">!</span>item.read <span style="{{ tokPunct }}">&amp;&amp;</span> item.words <span style="{{ tokPunct }}">&gt;</span> <span style="{{ tokNumber }}">600</span>;   <span style="{{ tokComment }}">// 只留值得慢读的</span>
+}</code></pre>
+    </div>
+    <p style="{{ pStyle }}">解析时认准条目里的 <code style="{{ codeInlineStyle }}">&lt;title&gt;</code> 与 <code style="{{ codeInlineStyle }}">&lt;content&gt;</code> 字段即可,RSS 与 Atom 的结构都足够简单,十年不变。</p>
+
+    <blockquote style="{{ pullStyle }}">我们不是缺信息,而是缺把信息读完的耐心。</blockquote>
+
+    <h2 style="{{ h2Style }}">四、定期断舍离</h2>
+    <p style="{{ pStyle }}">再好的系统也会熵增。每个季度,我会用半小时翻一遍订阅列表,问一个问题:<em style="{{ emStyle }}">过去三个月,这个来源有没有给过我一篇真正记得住的文章?</em>没有,就退订。退订不是否定,只是承认此刻的我和它不再同频。</p>
+    <blockquote style="{{ bqStyle }}">Reading is a conversation. All books talk. But a good book listens as well.<cite style="{{ citeStyle }}">— 一位做了二十年的编辑朋友</cite></blockquote>
+
+    <figure style="{{ figStyle }}">
+      <div style="{{ imgStyle }}"><span style="{{ imgLabelStyle }}">[ 配图 / 阅读列表的季度清理 ]</span></div>
+      <figcaption style="{{ capStyle }}">图:每季度一次的订阅断舍离,留下的才是真正的书房。</figcaption>
+    </figure>
+
+    <div style="{{ hrStyle }}">· · ·</div>
+
+    <p style="{{ pStyle }}">把信息流当成河,你只会被冲走;把它当成书房,你才是那个决定书架上摆什么的人。工具早就有了——剩下的,是替自己定下一套愿意长期执行的节奏。<sup style="{{ supStyle }}"><a style="{{ footrefStyle }}" style-hover="{{ footrefHoverStyle }}" href="#fn2">2</a></sup></p>
+
+    <div style="{{ tagsRowStyle }}">
+      <span style="{{ tagStyle }}" style-hover="{{ tagHoverStyle }}"># RSS</span>
+      <span style="{{ tagStyle }}" style-hover="{{ tagHoverStyle }}"># 阅读工作流</span>
+      <span style="{{ tagStyle }}" style-hover="{{ tagHoverStyle }}"># 信息管理</span>
+      <span style="{{ tagStyle }}" style-hover="{{ tagHoverStyle }}"># 注意力</span>
+    </div>
+
+    <div style="{{ fnStyle }}">
+      <div style="{{ fnItemStyle }}"><span style="{{ fnNumStyle }}">1</span>这里的「断舍离」借用山下英子的概念,指定期清理不再产生价值的订阅。</div>
+      <div style="{{ fnItemStyle }}"><span style="{{ fnNumStyle }}">2</span>NetNewsWire 支持通过 OPML 批量导入 / 导出订阅,迁移成本极低。</div>
+    </div>
+
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2f6f80&quot;,&quot;options&quot;:[&quot;#2f6f80&quot;,&quot;#b8502b&quot;,&quot;#3f7a52&quot;,&quot;#7a4a86&quot;,&quot;#5a5550&quot;]},&quot;bodyScale&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1,&quot;min&quot;:0.9,&quot;max&quot;:1.15,&quot;step&quot;:0.01}}">
+class Component extends DCLogic {
+  state = { mode: 'light' };
+
+  renderVals() {
+    const a = this.props.accent || '#2f6f80';
+    const scale = this.props.bodyScale || 1;
+    const sys = "-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif";
+    const mono = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    const mode = this.state.mode;
+
+    const palettes = {
+      light: { bg: '#fbfaf6', surface: '#fffdf8', text: '#2c2620', muted: '#8f867c', heading: '#211d18', rule: '#e9e3d7', codeBg: '#f2ecdf', codeText: '#4a4136', link: a, callBg: 'rgba(47,111,128,.06)' },
+      sepia: { bg: '#f4ead2', surface: '#f8f0dd', text: '#574734', muted: '#9c8a6d', heading: '#43331f', rule: '#e3d6b9', codeBg: '#ece0c4', codeText: '#574734', link: '#2c6675', callBg: 'rgba(44,102,117,.09)' },
+      dark: { bg: '#1b1815', surface: '#221f1a', text: '#cec5b7', muted: '#8a8073', heading: '#ece3d5', rule: '#332f29', codeBg: '#23201b', codeText: '#cec5b7', link: '#74b3c4', callBg: 'rgba(116,179,196,.08)' }
+    };
+    const t = palettes[mode];
+    const link = t.link;
+    const syn = {
+      light: { comment: '#a4977f', keyword: '#9c5f96', string: '#5f7f43', func: '#2f6f80', number: '#b06a2c', punct: '#9a8f82', param: '#7c8a72' },
+      sepia: { comment: '#a08c6c', keyword: '#8a5384', string: '#5a7340', func: '#2c6675', number: '#a05f24', punct: '#8a7c64', param: '#6f7d5c' },
+      dark: { comment: '#7e7567', keyword: '#c98bc4', string: '#9cbf72', func: '#74b3c4', number: '#d6a36a', punct: '#9a9082', param: '#a8b48f' }
+    }[mode];
+    const bp = 15 * scale;
+    const lh = 1.8;
+
+    const seg = (active) => ({
+      border: 'none', cursor: 'pointer', fontFamily: sys, fontSize: 13, fontWeight: 500,
+      padding: '6px 15px', borderRadius: 7, transition: 'all .15s',
+      background: active ? a : 'transparent', color: active ? '#fff' : '#c4beb4'
+    });
+
+    return {
+      onLight: () => this.setState({ mode: 'light' }),
+      onSepia: () => this.setState({ mode: 'sepia' }),
+      onDark: () => this.setState({ mode: 'dark' }),
+      segLight: seg(mode === 'light'),
+      segSepia: seg(mode === 'sepia'),
+      segDark: seg(mode === 'dark'),
+      switchWrapStyle: { position: 'fixed', top: 22, right: 26, zIndex: 20, display: 'flex', gap: 2, padding: 4, borderRadius: 11, background: '#2a2723', boxShadow: '0 8px 24px rgba(0,0,0,.28)' },
+
+      pageStyle: { minHeight: '100vh', background: t.bg, fontFamily: sys, WebkitFontSmoothing: 'antialiased', transition: 'background .25s' },
+      wrapStyle: { maxWidth: 668, margin: '0 auto', padding: '96px 28px 130px', color: t.text },
+
+      feedStyle: { fontFamily: sys, textTransform: 'uppercase', letterSpacing: '.16em', fontSize: 11.5, fontWeight: 600, color: link, margin: '0 0 22px' },
+      titleStyle: { fontWeight: 600, fontSize: 31, lineHeight: 1.26, letterSpacing: '-0.015em', color: t.heading, margin: '0 0 18px', textWrap: 'balance' },
+      deckStyle: { fontSize: 17, lineHeight: 1.65, color: t.muted, margin: '0 0 24px', fontWeight: 400 },
+      metaRowStyle: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontSize: 13, color: t.muted, textTransform: 'uppercase', letterSpacing: '.06em' },
+      metaStrongStyle: { color: t.text, fontWeight: 600 },
+      dotSepStyle: { width: 3, height: 3, borderRadius: '50%', background: t.muted, opacity: .6, display: 'inline-block' },
+      ruleStyle: { height: 1, background: t.rule, margin: '30px 0 38px' },
+
+      leadStyle: { fontSize: bp + 2, lineHeight: lh, color: t.text, margin: '0 0 1.4em' },
+      pStyle: { fontSize: bp, lineHeight: lh, color: t.text, margin: '0 0 1.35em' },
+      strongStyle: { fontWeight: 600, color: t.heading },
+      emStyle: { fontStyle: 'italic', color: t.text },
+      aStyle: { color: link, textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationThickness: '1px', textDecorationColor: link + '66', fontWeight: 500, transition: 'background .12s, text-decoration-color .12s', borderRadius: 3 },
+      aHoverStyle: { textDecorationThickness: '2px', textDecorationColor: link, backgroundColor: t.callBg },
+
+      h2Style: { fontWeight: 600, fontSize: 20, lineHeight: 1.4, letterSpacing: '-0.01em', color: t.heading, margin: '2.1em 0 .7em' },
+      h3Style: { fontWeight: 600, fontSize: 16.5, lineHeight: 1.45, color: t.heading, margin: '1.7em 0 .55em' },
+
+      olStyle: { fontSize: bp, lineHeight: lh, color: t.text, margin: '0 0 1.35em', paddingLeft: '1.4em' },
+      ulStyle: { fontSize: bp, lineHeight: lh, color: t.text, margin: '0 0 1.35em', paddingLeft: '1.3em' },
+      liStyle: { margin: '0 0 .55em', paddingLeft: '.2em' },
+
+      codeInlineStyle: { background: t.codeBg, color: t.codeText, fontFamily: mono, fontSize: '0.86em', padding: '1px 6px', borderRadius: 5 },
+      preStyle: { background: 'transparent', color: t.codeText, fontFamily: mono, fontSize: 13, lineHeight: 1.7, padding: '16px 18px', overflowX: 'auto', margin: 0, whiteSpace: 'pre' },
+      codeBlockStyle: { margin: '1.7em 0', border: '1px solid ' + t.rule, borderRadius: 10, overflow: 'hidden', background: t.codeBg },
+      codeBarStyle: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderBottom: '1px solid ' + t.rule },
+      codeDotStyle: { width: 9, height: 9, borderRadius: '50%', background: link, opacity: .75, display: 'inline-block', flex: '0 0 auto' },
+      codeLabelStyle: { fontFamily: mono, fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: t.muted },
+      tokComment: { color: syn.comment, fontStyle: 'italic' },
+      tokKeyword: { color: syn.keyword },
+      tokString: { color: syn.string },
+      tokFunc: { color: syn.func },
+      tokNumber: { color: syn.number },
+      tokPunct: { color: syn.punct },
+      tokParam: { color: syn.param },
+
+      bqStyle: { margin: '1.9em 0', padding: '4px 0 4px 1.5em', borderLeft: '3px solid ' + link, fontSize: bp, lineHeight: 1.7, color: t.muted, fontStyle: 'normal' },
+      citeStyle: { display: 'block', fontSize: 13, color: t.muted, margin: '12px 0 0', fontFamily: sys },
+      pullStyle: { margin: '1.9em 0', padding: 0, border: 'none', fontSize: 23, lineHeight: 1.45, fontWeight: 500, letterSpacing: '-0.01em', color: t.heading, textWrap: 'balance' },
+
+      calloutStyle: { margin: '1.8em 0', padding: '18px 22px', background: t.callBg, borderLeft: '3px solid ' + link, borderRadius: '0 10px 10px 0' },
+      calloutLabelStyle: { fontSize: 11.5, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: link, margin: '0 0 8px' },
+      calloutBodyStyle: { fontSize: bp - 0.5, lineHeight: 1.75, color: t.text },
+
+      tableWrapStyle: { margin: '1.7em 0', border: '1px solid ' + t.rule, borderRadius: 10, overflow: 'hidden' },
+      tableStyle: { width: '100%', borderCollapse: 'collapse', fontSize: 14 },
+      thStyle: { textAlign: 'left', fontWeight: 600, color: t.heading, padding: '12px 16px', borderBottom: '1px solid ' + t.rule, whiteSpace: 'nowrap', background: t.surface },
+      trStyle: { transition: 'background .12s' },
+      trHoverStyle: { background: t.callBg },
+      tdStyle: { padding: '12px 16px', borderBottom: '1px solid ' + t.rule, color: t.text, verticalAlign: 'top', lineHeight: 1.5 },
+      tdStrongStyle: { padding: '12px 16px', borderBottom: '1px solid ' + t.rule, color: t.heading, fontWeight: 600, verticalAlign: 'top', whiteSpace: 'nowrap', lineHeight: 1.5 },
+      tdMutedStyle: { padding: '12px 16px', borderBottom: '1px solid ' + t.rule, color: t.muted, verticalAlign: 'top', lineHeight: 1.5 },
+
+      figStyle: { margin: '2.2em 0' },
+      imgStyle: { height: 200, borderRadius: 10, background: 'repeating-linear-gradient(135deg, ' + t.codeBg + ', ' + t.codeBg + ' 11px, ' + t.bg + ' 11px, ' + t.bg + ' 22px)', border: '1px solid ' + t.rule, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      imgLabelStyle: { fontFamily: mono, fontSize: 12.5, color: t.muted, letterSpacing: '.05em' },
+      capStyle: { fontFamily: sys, fontSize: 12.5, color: t.muted, textAlign: 'center', margin: '12px 0 0' },
+
+      hrStyle: { textAlign: 'center', letterSpacing: '.6em', color: t.muted, opacity: .7, margin: '2.4em 0', fontSize: 15 },
+
+      supStyle: { fontSize: '0.7em', verticalAlign: 'super', lineHeight: 0 },
+      footrefStyle: { color: link, textDecoration: 'none', padding: '0 1px', borderRadius: 3, transition: 'background .12s' },
+      footrefHoverStyle: { textDecoration: 'underline', textDecorationThickness: '2px', backgroundColor: t.callBg },
+
+      tagsRowStyle: { display: 'flex', flexWrap: 'wrap', gap: 9, margin: '2.4em 0 0' },
+      tagStyle: { fontSize: 12.5, color: t.muted, padding: '5px 12px', borderRadius: 20, border: '1px solid ' + t.rule, background: t.surface, cursor: 'pointer', transition: 'color .12s, border-color .12s' },
+      tagHoverStyle: { color: link, borderColor: link },
+
+      fnStyle: { margin: '2.4em 0 0', paddingTop: '1.6em', borderTop: '1px solid ' + t.rule, display: 'flex', flexDirection: 'column', gap: 10 },
+      fnItemStyle: { fontSize: 13, lineHeight: 1.7, color: t.muted, display: 'flex' },
+      fnNumStyle: { color: link, fontWeight: 600, marginRight: 10, flex: '0 0 auto' }
+    };
+  }
+}
+</script>
+</body>
+</html>
